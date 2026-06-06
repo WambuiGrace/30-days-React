@@ -7,76 +7,65 @@ import './App.css'
 function getTitle(title){
   return title;
 }
-
-function App() {
-  const welcome = {
-    greeting: 'Hello',
-    title: 'React',
-  }
-  
-  return (
-    <>
-     <h1>My Hacker Stories</h1>
-     <Search />
-     
-     <hr />
-     <hr />
-
-     <List />
-     <List />
-    </>
-  )
+const welcome = {
+  greeting: 'Hello',
+  title: 'React',
 }
+const list = [
+  {
+    title: 'React',
+    url: 'https://reactjs.org/',
+    author: 'Jordan Walke',
+    num_comments:3,
+    points: 4,
+    objectID: 0,
+  },
+  {
+    title: 'Redux',
+    url: 'https://redux.js.org/',
+    author: 'Dan Abramov, Andrew Clerk',
+    num_comments:2,
+    points: 5,
+    objectID: 1,
+  }
+];
+
+const App = () => (
+  <>
+    <h1>My Hacker Stories</h1>
+    <Search />
+    
+    <hr />
+    <hr />
+
+    <List />
+    <List />
+  </>
+);
 
 // Search function
-function Search() {
-  return (
-    <>
-      <label htmlFor='search'>Search: </label>
-      <input id='search' type='text'/>
-    </>
-  )
-}
+const Search = () => (
+  <>
+    <label htmlFor='search'>Search: </label>
+    <input id='search' type='text'/>
+  </>
+);
 
 // List function
-function List(){
-  const list = [
-    {
-      title: 'React',
-      url: 'https://reactjs.org/',
-      author: 'Jordan Walke',
-      num_comments:3,
-      points: 4,
-      objectID: 0,
-    },
-    {
-      title: 'Redux',
-      url: 'https://redux.js.org/',
-      author: 'Dan Abramov, Andrew Clerk',
-      num_comments:2,
-      points: 5,
-      objectID: 1,
-    }
-  ];
-  return (
-    <>
-      <ul>
-        {list.map(function(item){
-          return (
-            <li key={item.objectID}>
-              <span>
-                <a href={item.url}>{item.title} </a>
-              </span>
-              <span>{item.author} </span>
-              <span>{item.num_comments} </span>
-              <span>{item.points} </span>
-            </li>
-          );
-        })}
-      </ul>
-     </>
-  )
-}
+const List = () => (
+  <ul>
+    {list.map((item) => (
+      <li key={item.objectID}>
+        <span>
+          <a href={item.url}>{item.title} </a>
+        </span>
+        <span>{item.author} </span>
+        <span>{item.num_comments} </span>
+        <span>{item.points} </span>
+      </li>
+    ))}
+  </ul>
+)
 
 
 export default App
