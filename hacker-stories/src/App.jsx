@@ -1,7 +1,3 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
 function getTitle(title){
@@ -44,12 +40,19 @@ const App = () => (
 );
 
 // Search function
-const Search = () => (
-  <>
-    <label htmlFor='search'>Search: </label>
-    <input id='search' type='text'/>
-  </>
-);
+const Search = () => {
+  const handleChange = (event) => {
+    console.log(event)
+    console.log(event.target.value)
+  }
+  return(
+    <>
+      <label htmlFor='search'>Search: </label>
+      <input id='search' type='text' onChange={handleChange}/>
+    </>
+  )
+}
+
 
 // List function
 const List = () => (
