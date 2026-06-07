@@ -29,10 +29,13 @@ const App = () => {
       objectID: 1,
     }
   ];
+  const handleSearch = (event) => {
+    console.log(event.target.value)
+  }
   return(
     <>
       <h1>My Hacker Stories</h1>
-      <Search />
+      <Search onSearch={handleSearch} />
       
       <hr />
       <hr />
@@ -43,11 +46,13 @@ const App = () => {
 }
 
 // Search function
-const Search = () => {
+const Search = (props) => {
   const[searchTerm, setsearchTerm] = React.useState('')
 
   const handleChange = (event) => {
     setSearchTerm(event.target.value);
+
+    props.onSearch(event)
   }
   return(
     <>
